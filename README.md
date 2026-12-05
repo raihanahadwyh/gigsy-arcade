@@ -30,9 +30,9 @@ You don't need Python, Node.js, Docker or a terminal.
    - Windows: run the installer and follow the steps. Gigsy appears in the Start menu.
    - Linux: unpack the file, then run `gigsy-linux/install.sh`. Gigsy appears in your applications menu (or run `gigsy`).
 3. **First run.** A pop-up asks a grown-up to connect **at least one AI brain** (each has a **Test** button):
-   - ⚡ Speedy Spark and 🦉 Wise Owl: an **OpenAI API key** (`gpt-6-luna` and `gpt-6-sol`), or
+   - ⚡ Speedy Spark and 🦉 Wise Owl: an **OpenAI API key** (`gpt-6-luna` and `gpt-5.6-luna`), or
    - 🏡 Home Buddy: a **model on this computer**: the address of Ollama or LM Studio (Ollama's is filled in,
-     `http://127.0.0.1:11434/v1`) and a model name, e.g. `llama3.2`. Works without the internet, or
+     `http://127.0.0.1:11434/v1`) and a model name, e.g. `qwen3.5:4b`. Works without the internet, or
    - 🧭 Explorer: **any other OpenAI-compatible service**: address, model name and key (OpenRouter, Gemini, Claude,
      Groq, a school server…).
 
