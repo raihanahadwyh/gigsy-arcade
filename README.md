@@ -73,7 +73,7 @@ describe how each brain behaves, not the technology behind it:
 |---|---|---|
 | 🧸 Practice Pal | "A free practice brain. Simple, ready-made answers every time." | The built-in practice model (no AI, no cost) |
 | ⚡ Speedy Spark | "Quick and cheerful. Answers in a flash." | OpenAI `gpt-6-luna` |
-| 🦉 Wise Owl | "Thinks extra carefully before it speaks. A bit slower, but very clever." | OpenAI `gpt-6-sol` |
+| 🦉 Wise Owl | "Thinks extra carefully before it speaks. A bit slower, but very clever." | OpenAI `gpt-5.6-luna` |
 | 🏡 Home Buddy | "Lives right here on this computer, so it works without the internet." | A local model (Ollama, LM Studio, vLLM…) |
 | 🧭 Explorer | "A brain from another AI company that a grown-up connected." | Any OpenAI-compatible service |
 
