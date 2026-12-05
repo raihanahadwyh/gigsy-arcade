@@ -1,0 +1,14 @@
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/state
+web/.output
+web/.nuxt
+.env
+.git
+reports
+evals/results/history
+player-build/dist
+*.db
+*.log

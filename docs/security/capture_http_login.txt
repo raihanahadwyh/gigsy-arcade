@@ -1,0 +1,21 @@
+# Capture on loopback, tcp port 3100 (20 packets), HTTP status 200
+--- 34188 -> 3100, 221 bytes ---
+POST /api/auth/login HTTP/1.1
+Host: 127.0.0.1:3100
+User-Agent: curl/8.5.0
+Accept: */*
+content-type: application/json
+Content-Length: 77
+
+{"email": "capture.demo@example.com", "password": "Capture-Demo-Password-42"}
+--- 34188 -> 3100, 221 bytes ---
+POST /api/auth/login HTTP/1.1
+Host: 127.0.0.1:3100
+User-Agent: curl/8.5.0
+Accept: */*
+content-type: application/json
+Content-Length: 77
+
+{"email": "capture.demo@example.com", "password": "Capture-Demo-Password-42"}
+
+Password 'Capture-Demo-Password-42' readable in capture: YES

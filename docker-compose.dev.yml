@@ -1,0 +1,9 @@
+# Developer extras: publish Postgres and Redis on this computer only, for scripts/start.sh.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres redis mailpit
+services:
+  mailpit:
+    ports: ["127.0.0.1:1025:1025"]
+  postgres:
+    ports: ["127.0.0.1:5434:5432"]
+  redis:
+    ports: ["127.0.0.1:6380:6379"]

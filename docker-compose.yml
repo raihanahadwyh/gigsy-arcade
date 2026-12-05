@@ -1,0 +1,151 @@
+# Starts the whole Gigsy arcade: page (port 3100), gateway, three games, PostgreSQL and Redis.
+#   docker compose up --build                        practice model (LLM_PROVIDER=fake), no key needed
+#   LLM_PROVIDER=profiles docker compose up --build  real AI brains from models.json, keys from .env
+#     (a model on this computer: set LOCAL_MODEL_URL=http://host.docker.internal:11434/v1 in .env)
+#   docker compose --profile https up --build        also start Caddy on https://arcade.localhost:8443
+# No privileged containers, no host networking, no Docker socket, no folders outside this repository.
+
+x-python: &python
+  restart: unless-stopped
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  env_file:
+    - path: .env
+      required: false
+  networks: [arcade]
+  volumes:
+    - secrets:/run/gigsy:ro
+  depends_on:
+    secrets:
+      condition: service_completed_successfully
+
+x-common-env: &common-env
+  LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+  INTERNAL_SECRET_FILE: /run/gigsy/internal_secret
+  GATEWAY_URL: http://gateway:8300
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  secrets:
+    image: alpine:3.22
+    command: ["sh", "-c", "for n in jwt_secret internal_secret; do [ -s /run/gigsy/$$n ] || head -c 48 /dev/urandom | base64 | tr -d '\\n=+/' > /run/gigsy/$$n; done; chmod 444 /run/gigsy/*"]
+    volumes:
+      - secrets:/run/gigsy
+    networks: [arcade]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gigsy
+      POSTGRES_DB: gigsy
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [arcade]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gigsy"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [arcade]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [arcade]
+
+  gateway:
+    <<: *python
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: gateway } }
+    environment:
+      <<: *common-env
+      PORT: "8300"
+      DATABASE_URL: postgresql+psycopg://gigsy@postgres:5432/gigsy
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_FILE: /run/gigsy/jwt_secret
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      SITE_URL: ${SITE_URL:-http://localhost:3100}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      TRUSTED_PROXY_IPS: 172.28.0.20
+    depends_on:
+      secrets: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks:
+      arcade: { ipv4_address: 172.28.0.30 }
+
+  mystery:
+    <<: *python
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: mystery } }
+    environment:
+      <<: *common-env
+      PORT: "8301"
+      MYSTERY_DATA_DIR: /data
+    volumes:
+      - secrets:/run/gigsy:ro
+      - mysterydata:/data
+
+  kitchen:
+    <<: *python
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: kitchen } }
+    environment:
+      <<: *common-env
+      PORT: "8302"
+
+  quiz:
+    <<: *python
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: quiz } }
+    environment:
+      <<: *common-env
+      PORT: "8303"
+
+  web:
+    build: { context: ./web }
+    restart: unless-stopped
+    environment:
+      NUXT_GATEWAY_URL: http://gateway:8300
+      NUXT_TRUSTED_PROXIES: 172.28.0.10
+    ports:
+      - "3100:3100"
+    depends_on: [gateway]
+    networks:
+      arcade: { ipv4_address: 172.28.0.20 }
+
+  caddy:
+    profiles: [https]
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [web]
+    networks:
+      arcade: { ipv4_address: 172.28.0.10 }
+
+networks:
+  arcade:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  secrets:
+  pgdata:
+  mysterydata:
+  caddydata:

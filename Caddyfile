@@ -1,0 +1,15 @@
+# Caddy 2.11.9 or newer, reverse_proxy only (see SECURITY.md for why this version is pinned).
+{
+	admin off
+}
+
+arcade.localhost {
+	tls internal
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	header -Server
+	reverse_proxy web:3100
+}
+
+http://arcade.localhost {
+	redir https://{host}:8443{uri} permanent
+}

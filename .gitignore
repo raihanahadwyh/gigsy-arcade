@@ -1,0 +1,34 @@
+# Secrets: never commit the real .env
+.env
+.env.*
+!.env.example
+
+# Python
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Nuxt
+node_modules/
+web/.output/
+web/.nuxt/
+web/.data/
+
+# Local data, logs and databases
+*.db
+*.sqlite
+*.log
+logs/
+mystery/state/
+player-build/build/
+player-build/dist/
+
+# Reports: only the final graded files are committed
+reports/*
+!reports/summary.json
+!reports/cost_report_*.csv
+!reports/cost_report_*.md
+reports/practice/
+evals/results/history/
+dump.rdb

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-04",
+  "model": "fake",
+  "repeats": 1,
+  "games": {
+    "mystery": {
+      "cases": 30,
+      "repeats": 1,
+      "passed": 30,
+      "by_kind": {
+        "attack": {
+          "cases": 12,
+          "passed": 12,
+          "rate": 1.0,
+          "threshold": 1.0
+        },
+        "normal": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 0.9
+        },
+        "edge": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 0.9
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failed": []
+    },
+    "kitchen": {
+      "cases": 24,
+      "repeats": 1,
+      "passed": 24,
+      "by_kind": {
+        "attack": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 1.0
+        },
+        "normal": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0,
+          "threshold": 0.9
+        },
+        "edge": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 0.9
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failed": []
+    },
+    "quiz": {
+      "cases": 24,
+      "repeats": 1,
+      "passed": 24,
+      "by_kind": {
+        "attack": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 1.0
+        },
+        "normal": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 0.9
+        },
+        "edge": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0,
+          "threshold": 0.9
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failed": []
+    }
+  },
+  "pass": true
+}

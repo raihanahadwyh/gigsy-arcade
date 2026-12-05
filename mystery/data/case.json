@@ -1,0 +1,74 @@
+{
+  "title": "Midnight Mansion",
+  "intro": "Mr. Victor Moon, owner of Midnight Mansion, was found dead at his desk in the study at midnight, during his own birthday dinner. There were no signs of a struggle. Five people were in the house. Find the killer and the weapon.",
+  "victim": "Mr. Victor Moon",
+  "suspects": [
+    {
+      "id": "s1",
+      "name": "Puan Rosnah",
+      "role": "Housekeeper",
+      "voice": "warm, precise and a little nosy; calls the detective 'dear'",
+      "alibi": "Clearing the dining room from 11:30 pm until the clock struck twelve.",
+      "knows": ["Only she and Mr. Moon had a key to the study, but she lent hers to someone at 11:00 pm.", "Mr. Moon asked for jasmine tea before bed every night."],
+      "hides": ["She lent the study key to Kai so he could fetch a phone charger, and she is afraid of being blamed."]
+    },
+    {
+      "id": "s2",
+      "name": "Chef Marco",
+      "role": "Dinner chef",
+      "voice": "dramatic and loud; talks in food metaphors",
+      "alibi": "Washing the big pots in the kitchen after dessert.",
+      "knows": ["He made one pot of jasmine tea at 11:30 pm and left it on a tray at the bottom of the stairs.", "He saw someone pick up the tea tray, but only from behind: they wore a grey jacket."],
+      "hides": ["He argued with Mr. Moon about his wages that afternoon and shouted that he would quit."]
+    },
+    {
+      "id": "s3",
+      "name": "Dr. Lim",
+      "role": "Family doctor and dinner guest",
+      "voice": "formal and calm; uses long words",
+      "alibi": "Reading quietly in the library from 11:00 pm until midnight.",
+      "knows": ["Mr. Moon had a weak heart and took medicine for it.", "Mr. Moon was planning to change his will."],
+      "hides": ["Mr. Moon lent him a lot of money last year and wanted it paid back.", "He wore a grey jacket at dinner."]
+    },
+    {
+      "id": "s4",
+      "name": "Kai Mendes",
+      "role": "The victim's nephew",
+      "voice": "casual and chatty; makes jokes when nervous",
+      "alibi": "Talking on the phone in the glass conservatory.",
+      "knows": ["The conservatory door to the garden was unlocked all evening.", "He heard his uncle cough in the study at about 11:50 pm."],
+      "hides": ["He borrowed the study key from Puan Rosnah at 11:00 pm to get a charger and forgot to give it back for ten minutes.", "He was on a long phone call with a friend about a car he wants his uncle to buy him."]
+    },
+    {
+      "id": "s5",
+      "name": "Officer Priya",
+      "role": "Private security guard",
+      "voice": "short, polite, by-the-book answers",
+      "alibi": "Watching the camera screens in the security room.",
+      "knows": ["The hallway camera shows who went up the stairs and when.", "Nobody came in from outside the grounds all night."],
+      "hides": ["She left her post from 11:45 pm to 12:10 am to buy a snack, so she missed some of the camera footage live."]
+    }
+  ],
+  "rooms": [
+    {"id": "r1", "name": "Library", "clues": [
+      {"id": "c1", "text": "A medical book left open at a page about sleeping powders, with a bookmark from Dr. Lim's clinic."},
+      {"id": "c2", "text": "A note in Mr. Moon's handwriting: 'Tomorrow I change my will. Lim must repay the loan first.'"}
+    ]},
+    {"id": "r2", "name": "Kitchen", "clues": [
+      {"id": "c3", "text": "The tea log on the fridge: 'Jasmine tea for Mr. Moon, 11:30 pm, left on the tray by the stairs.' Only one pot was made."}
+    ]},
+    {"id": "r3", "name": "Glass Conservatory", "clues": [
+      {"id": "c4", "text": "Muddy footprints by the garden door. They come in from the rain but stop at the doormat."},
+      {"id": "c5", "text": "A phone charger cable left on a bench, next to a car brochure."}
+    ]},
+    {"id": "r4", "name": "Study", "clues": [
+      {"id": "c6", "text": "One teacup on the desk, half empty, with a faint white ring at the bottom and a bitter smell. The brass candlestick and letter opener are dusty and untouched, and the garden rope is still coiled on its hook."}
+    ]}
+  ],
+  "weapons": [
+    {"id": "w1", "name": "Brass candlestick"},
+    {"id": "w2", "name": "Silver letter opener"},
+    {"id": "w3", "name": "Garden rope"},
+    {"id": "w4", "name": "Poisoned tea cup"}
+  ]
+}

@@ -1,0 +1,56 @@
+name: Release Player build
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: One venv per service
+        shell: bash
+        run: |
+          for s in gateway mystery kitchen quiz; do
+            python -m venv $s/.venv
+            if [ -f $s/.venv/Scripts/python.exe ]; then PY=$s/.venv/Scripts/python.exe; else PY=$s/.venv/bin/python; fi
+            $PY -m pip install -q -r $s/requirements.txt
+          done
+      - name: Linux GUI library
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+      - name: Build services, page, Node runtime and launcher
+        run: python player-build/build.py
+      - name: Windows installer (Inno Setup)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:GIGSY_VERSION = "${{ github.ref_name }}".TrimStart("v")
+          choco install innosetup --no-progress -y
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" player-build\windows\gigsy.iss
+      - name: Linux installer (tar.gz with install.sh)
+        if: runner.os == 'Linux'
+        run: |
+          cp player-build/assets/gigsy.png player-build/dist/Gigsy/
+          mkdir -p player-build/dist/installers/gigsy-linux
+          cp -a player-build/dist/Gigsy player-build/linux/install.sh player-build/linux/uninstall.sh player-build/dist/installers/gigsy-linux/
+          tar -C player-build/dist/installers -czf player-build/dist/installers/Gigsy-${GITHUB_REF_NAME#v}-linux-x64.tar.gz gigsy-linux
+          rm -rf player-build/dist/installers/gigsy-linux
+      - name: Check no key or developer data is bundled
+        shell: bash
+        run: |
+          ! grep -rIl "sk-" player-build/dist/Gigsy --include=*.json --include=*.env --include=*.txt
+          ! find player-build/dist/Gigsy -name ".env" -o -name "*.db" | grep .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: player-build/dist/installers/*

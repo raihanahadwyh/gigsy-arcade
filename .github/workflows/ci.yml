@@ -1,0 +1,45 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: gigsy, POSTGRES_DB: gigsy_test, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U gigsy" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - name: Install (one venv per service)
+        run: |
+          for s in gateway mystery kitchen quiz; do python -m venv $s/.venv && $s/.venv/bin/pip install -q -r $s/requirements.txt; done
+          cd web && npm ci --no-audit --no-fund
+      - name: Unit tests (practice model)
+        env:
+          GIGSY_TEST_DATABASE_URL: postgresql+psycopg://gigsy@127.0.0.1:5432/gigsy_test
+          GIGSY_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+        run: for s in gateway mystery kitchen quiz; do (cd $s && .venv/bin/python -m pytest -q tests); done
+      - name: Evaluation harness (release blocker)
+        run: gateway/.venv/bin/python evals/run.py --model fake
+      - name: Model-agnostic check (stand-in local model, brain switching)
+        run: gateway/.venv/bin/python evals/model_switch_check.py
+      - name: Build the page
+        run: cd web && npx nuxt build
+      - name: Audit dependencies
+        run: |
+          for s in gateway mystery kitchen quiz; do $s/.venv/bin/pip install -q pip-audit && $s/.venv/bin/pip-audit -r $s/requirements.txt || true; done
+          cd web && npm audit --omit=dev || true
+      - name: No secrets in history
+        run: bash scripts/check_secrets.sh

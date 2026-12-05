@@ -1,0 +1,69 @@
+{
+  "_about": "AI brains that players can choose. Keys are never written here: each brain names the .env setting that holds its key. Any OpenAI-compatible service works (OpenAI, Ollama, LM Studio, vLLM, OpenRouter, Gemini, Anthropic, Groq...). A brain only appears in the game when it is ready (key set, or local server reachable).",
+  "default": "spark",
+  "profiles": [
+    {
+      "id": "practice",
+      "name": "Practice Pal",
+      "emoji": "🧸",
+      "about": "A free practice brain. It gives simple, ready-made answers every time. Great for trying things out!",
+      "traits": {"speed": 3, "smarts": 1, "where": "built-in"},
+      "provider": "fake"
+    },
+    {
+      "id": "spark",
+      "name": "Speedy Spark",
+      "emoji": "⚡",
+      "about": "Quick and cheerful. Answers in a flash, and is good at most things.",
+      "traits": {"speed": 3, "smarts": 2, "where": "internet"},
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "base_url": "",
+      "api_key_env": "OPENAI_API_KEY",
+      "price_input_per_m": 0.10,
+      "price_output_per_m": 0.50
+    },
+    {
+      "id": "owl",
+      "name": "Wise Owl",
+      "emoji": "🦉",
+      "about": "Thinks extra carefully before it speaks. A bit slower, but very clever.",
+      "traits": {"speed": 1, "smarts": 3, "where": "internet"},
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "base_url": "",
+      "api_key_env": "OPENAI_API_KEY",
+      "price_input_per_m": 0.20,
+      "price_output_per_m": 1.20
+    },
+    {
+      "id": "home",
+      "name": "Home Buddy",
+      "emoji": "🏡",
+      "about": "Lives right here on this computer, so it works without the internet. It may think a little slower.",
+      "traits": {"speed": 2, "smarts": 2, "where": "this computer"},
+      "provider": "openai_compatible",
+      "model_env": "LOCAL_MODEL",
+      "model": "qwen3.5:4b",
+      "base_url_env": "LOCAL_MODEL_URL",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "api_key_env": "LOCAL_MODEL_API_KEY",
+      "local": true,
+      "price_input_per_m": 0,
+      "price_output_per_m": 0
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "emoji": "🧭",
+      "about": "A brain from another AI company that a grown-up connected. Every explorer has its own style!",
+      "traits": {"speed": 2, "smarts": 2, "where": "internet"},
+      "provider": "openai_compatible",
+      "model_env": "CUSTOM_MODEL",
+      "base_url_env": "CUSTOM_MODEL_URL",
+      "api_key_env": "CUSTOM_MODEL_API_KEY",
+      "price_input_per_m_env": "CUSTOM_PRICE_INPUT_PER_M",
+      "price_output_per_m_env": "CUSTOM_PRICE_OUTPUT_PER_M"
+    }
+  ]
+}
